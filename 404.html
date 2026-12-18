@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | Yehor Yemelianov</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/styles/main.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && prefersDark)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main class="container error-page">
+    <article class="card">
+      <span class="meta-mono">HTTP 404</span>
+      <h1>Page Not Found</h1>
+      <p>
+        This page doesn't exist. It may have been moved or the link may be wrong.
+      </p>
+      <p>
+        <a href="/" class="btn btn-primary">Back to the CV</a>
+      </p>
+    </article>
+  </main>
+</body>
+</html>
