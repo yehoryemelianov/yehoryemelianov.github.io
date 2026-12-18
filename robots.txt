@@ -3,4 +3,4 @@ Allow: /
 
 # Once the site has a domain, add the line below with the real address
 # (and update the <loc> in sitemap.xml to match):
-# Sitemap: https://YOUR-DOMAIN/sitemap.xml
+Sitemap: https://yehoryemelianov.github.io/sitemap.xml
