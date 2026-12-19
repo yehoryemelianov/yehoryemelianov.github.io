@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#1f6feb"/>
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
-        font-family="monospace" font-size="28" font-weight="700" fill="#ffffff">
-    YY
-  </text>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 64 64">
+  <title>favicon.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M14 0 L50 0 C57.732 0 64 6.268 64 14 L64 50 C64 57.732 57.732 64 50 64 L14 64 C6.268 64 0 57.732 0 50 L0 14 C0 6.268 6.268 0 14 0 Z" fill="#f27ad3"/>
+    <text transform="matrix(1 0 0 1 32 34.56)" x="0" y="0" xml:space="preserve" font-family="monospace" font-size="28" font-weight="bold" fill="#1a0f19" text-anchor="middle"><tspan x="0" y="0">YY</tspan></text>
+  </g>
 </svg>
