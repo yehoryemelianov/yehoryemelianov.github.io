@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PoE Card Flip — Divination Card Profit Desktop App | Yehor Yemelianov</title>
-  <meta name="description" content="PoE Card Flip: a Python desktop app that ranks Path of Exile divination card sets by profit using live poe.ninja prices and shows the highest price worth paying for each set." />
+  <meta name="description" content="PoE Card Flip: a free desktop app that ranks Path of Exile divination card sets by profit using live poe.ninja prices and shows the highest price worth paying for each set." />
   <link rel="canonical" href="https://yehoryemelianov.github.io/poe-card-flip/" />
 
   <!-- Open Graph / Social Preview -->
@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="Yehor Yemelianov" />
   <meta property="og:url" content="https://yehoryemelianov.github.io/poe-card-flip/" />
   <meta property="og:title" content="PoE Card Flip — divination card profit app" />
-  <meta property="og:description" content="Python desktop app that ranks Path of Exile divination card sets by profit using live poe.ninja prices. Background threads, rate-limit aware networking, 10 languages, CI builds for Windows, macOS and Linux." />
+  <meta property="og:description" content="Free desktop app that ranks Path of Exile divination card sets by profit using live poe.ninja prices, and shows the highest price worth paying for each set." />
   <meta property="og:image" content="https://yehoryemelianov.github.io/poe-card-flip/img/og.png?v=20261221" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -21,9 +21,9 @@
   <meta name="twitter:image" content="https://yehoryemelianov.github.io/poe-card-flip/img/og.png?v=20261221" />
   <meta name="theme-color" content="#100d15" />
 
-  <link rel="icon" type="image/png" href="/poe-card-flip/img/icon.png?v=202612211" />
-  <link rel="stylesheet" href="/styles/main.css?v=202612211" />
-  <link rel="stylesheet" href="/poe-card-flip/page.css?v=202612211" />
+  <link rel="icon" type="image/png" href="/poe-card-flip/img/icon.png?v=202612212" />
+  <link rel="stylesheet" href="/styles/main.css?v=202612212" />
+  <link rel="stylesheet" href="/poe-card-flip/page.css?v=202612212" />
   <script>
     (function () {
       const saved = localStorage.getItem("theme");
@@ -44,11 +44,9 @@
         <span>Yehor Yemelianov</span>
       </a>
 
-      <nav class="nav-links" aria-label="Page sections">
-        <a href="#how">How it works</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#build">Build &amp; release</a>
-        <a href="/" class="back-link">← CV</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/">← Back to CV</a>
+        <a href="https://github.com/yehoryemelianov/PoE-Card-Flip" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
 
       <div class="header-actions">
@@ -60,81 +58,105 @@
     </div>
   </header>
 
-  <main id="main-content" class="container">
+  <main id="main-content" class="container p-main">
 
     <!-- Hero -->
-    <section class="card p-hero">
-      <div class="p-hero-top">
-        <img class="app-icon" src="/poe-card-flip/img/icon.png?v=20261221" alt="PoE Card Flip icon" width="72" height="72" />
-        <div>
-          <h1>PoE Card Flip</h1>
-          <div class="p-badges">
-            <span class="badge">v1.3.1</span>
-            <span class="badge">Python 3.12</span>
-            <span class="badge">Windows · macOS · Linux</span>
-            <span class="badge">MIT</span>
-          </div>
-        </div>
-      </div>
-
+    <section class="p-hero">
+      <img class="app-icon" src="/poe-card-flip/img/icon.png?v=20261221" alt="" width="84" height="84" />
+      <h1>PoE Card Flip</h1>
+      <p class="p-tagline">Find profitable divination card flips in seconds.</p>
       <p class="p-lead">
-        Pulls live Path of Exile market prices from poe.ninja, ranks every
-        divination card set by profit, and tells you the <strong>highest price worth paying</strong> for a set.
+        Live poe.ninja prices, every card set ranked by profit, and the
+        <strong>highest price worth paying</strong> for each one.
       </p>
 
-      <div class="p-actions">
-        <a href="https://github.com/yehoryemelianov/PoE-Card-Flip/releases/latest/download/PoECardFlip.exe" class="btn btn-primary">Download for Windows (.exe)</a>
-        <a href="https://github.com/yehoryemelianov/PoE-Card-Flip" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Source code ↗</a>
-        <a href="https://github.com/yehoryemelianov/PoE-Card-Flip/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">All releases ↗</a>
-      </div>
-      <p class="p-note">
-        macOS and Linux: run from source with Python 3.12 (instructions in the
-        <a href="https://github.com/yehoryemelianov/PoE-Card-Flip#run-from-source" target="_blank" rel="noopener noreferrer">README</a>).
-        The Windows build is not code-signed, so SmartScreen may ask for confirmation on first launch.
+      <a href="https://github.com/yehoryemelianov/PoE-Card-Flip/releases/latest/download/PoECardFlip.exe" class="btn btn-primary btn-lg">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V1.75A.75.75 0 0 1 8 1ZM2.75 12.5a.75.75 0 0 0 0 1.5h10.5a.75.75 0 0 0 0-1.5H2.75Z"/></svg>
+        Download for Windows
+      </a>
+      <p class="p-meta">v1.3.1 · Windows 10/11 · 12.6 MB · Free &amp; open source</p>
+      <p class="p-links">
+        <a href="https://github.com/yehoryemelianov/PoE-Card-Flip" target="_blank" rel="noopener noreferrer">Source code</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/yehoryemelianov/PoE-Card-Flip/releases" target="_blank" rel="noopener noreferrer">Release notes</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/yehoryemelianov/PoE-Card-Flip#run-from-source" target="_blank" rel="noopener noreferrer">macOS / Linux</a>
       </p>
     </section>
 
-    <!-- Screenshot -->
+    <!-- Screenshot: click to open the zoom viewer -->
     <figure class="shot">
-      <a href="/poe-card-flip/img/app-dark.png" class="dark" target="_blank" rel="noopener">
-        <img src="/poe-card-flip/img/app-dark.png" width="1401" height="760" alt="PoE Card Flip in dark theme: five 'Best right now' tiles with card art, buy-up-to prices and profit, above a sortable table of divination cards" />
-      </a>
-      <a href="/poe-card-flip/img/app-light.png" class="light" target="_blank" rel="noopener">
-        <img src="/poe-card-flip/img/app-light.png" width="1401" height="760" alt="PoE Card Flip in light theme: five 'Best right now' tiles with card art, buy-up-to prices and profit, above a sortable table of divination cards" loading="lazy" />
-      </a>
-      <figcaption>Live data from the Covens league.</figcaption>
+      <button type="button" class="shot-btn" data-zoom aria-label="Enlarge screenshot">
+        <img class="dark" src="/poe-card-flip/img/app-dark.png" width="1401" height="760" alt="PoE Card Flip in dark theme: five 'Best right now' tiles with card art, buy-up-to prices and profit, above a sortable table of divination cards" />
+        <img class="light" src="/poe-card-flip/img/app-light.png" width="1401" height="760" alt="PoE Card Flip in light theme: five 'Best right now' tiles with card art, buy-up-to prices and profit, above a sortable table of divination cards" loading="lazy" />
+        <span class="shot-hint" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg>
+          Click to zoom
+        </span>
+      </button>
+      <figcaption>Live data from the Covens league</figcaption>
     </figure>
 
-   
-
-    <section class="section">
-      <article class="card contact-card">
-        <div>
-          <h2>Like what you see?</h2>
-          <p>I'm looking for an internship or junior role. This project is one of a few on my CV.</p>
-        </div>
-        <div class="contact-links">
-          <a href="/" class="btn btn-primary">View my CV</a>
-          <a href="https://github.com/yehoryemelianov/PoE-Card-Flip" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub ↗</a>
-        </div>
-      </article>
-      <p class="disclaimer">
-        Community tool. Path of Exile is a trademark of Grinding Gear Games. Card art is loaded from
-        Path of Exile's CDN at runtime and is not bundled with the app. Not affiliated with or endorsed
-        by Grinding Gear Games or poe.ninja. Prices are estimates; check the market before you trade.
-      </p>
+    <!-- Three short points -->
+    <section class="p-points" aria-label="Highlights">
+      <div class="p-point">
+        <span class="p-ico" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+        </span>
+        <h2>Always fresh</h2>
+        <p>Prices from poe.ninja, refreshed every 15 minutes.</p>
+      </div>
+      <div class="p-point">
+        <span class="p-ico" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </span>
+        <h2>Know your max</h2>
+        <p>The buy-up-to price tells you when a set stops being worth it.</p>
+      </div>
+      <div class="p-point">
+        <span class="p-ico" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <h2>Safe to use</h2>
+        <p>Reads public prices only. Never touches the game.</p>
+      </div>
     </section>
+
+    <p class="p-author">
+      Made by Yehor Yemelianov in Python · open to internship / junior roles ·
+      <a href="/">View my CV →</a>
+    </p>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; <span id="year">2026</span> Yehor Yemelianov · Poznań, Poland</p>
-      <p class="meta-mono">
-        <a href="/">CV</a> · <a href="https://github.com/yehoryemelianov" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://linkedin.com/in/yehoryemelianov" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <div class="container">
+      <p class="disclaimer">
+        Community tool, not affiliated with Grinding Gear Games or poe.ninja. Path of Exile is a trademark of
+        Grinding Gear Games. The Windows build is not code-signed, so SmartScreen may ask you to confirm on first launch.
       </p>
+      <div class="footer-inner">
+        <p>&copy; <span id="year">2026</span> Yehor Yemelianov · Poznań, Poland</p>
+        <p class="meta-mono">
+          <a href="/">CV</a> · <a href="https://github.com/yehoryemelianov" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://linkedin.com/in/yehoryemelianov" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </p>
+      </div>
     </div>
   </footer>
 
+  <!-- Zoom viewer: modal, page behind is dimmed and not clickable -->
+  <dialog id="zoom" class="zoom" aria-label="Screenshot viewer">
+    <div class="zoom-stage">
+      <img class="zoom-img" src="" alt="" draggable="false" />
+    </div>
+    <div class="zoom-bar">
+      <span class="zoom-tip">Click the image to zoom · Esc to close</span>
+      <button type="button" class="zoom-close" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+      </button>
+    </div>
+  </dialog>
+
   <script src="/scripts/main.js?v=20261221" defer></script>
+  <script src="/poe-card-flip/zoom.js?v=202612212" defer></script>
 </body>
 </html>
