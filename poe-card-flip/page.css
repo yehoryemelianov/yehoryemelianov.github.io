@@ -1,0 +1,309 @@
+/* PoE Card Flip project page — extends /styles/main.css */
+
+.back-link {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
+.back-link:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Hero */
+.p-hero {
+  display: grid;
+  gap: 1.1rem;
+  padding: 2rem;
+}
+
+.p-hero-top {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.app-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.p-hero h1 {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+}
+
+.p-lead {
+  font-size: 1.08rem;
+  color: var(--text);
+  max-width: 62ch;
+  margin: 0;
+}
+
+.p-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+}
+
+.p-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.p-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Screenshot: show the one that matches the site theme */
+.shot {
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background: var(--surface);
+}
+
+.shot a {
+  display: block;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shot .light {
+  display: none;
+}
+
+:root:not([data-theme="dark"]) .shot .light {
+  display: block;
+}
+
+:root:not([data-theme="dark"]) .shot .dark {
+  display: none;
+}
+
+.shot figcaption {
+  padding: 0.7rem 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.stat {
+  padding: 1.1rem 1.25rem;
+}
+
+.stat .num {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+.stat .lbl {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Formula block */
+.formula {
+  margin: 0.9rem 0 0;
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.85;
+  color: var(--text);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.formula .c {
+  color: var(--text-muted);
+}
+
+/* Architecture diagram */
+.arch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px minmax(0, 1fr) 92px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.arch-col {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.arch-box {
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.arch-box.main {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.arch-box b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--text);
+}
+
+.arch-box span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin-top: 0.15rem;
+}
+
+.arch-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.arch-arrow::before {
+  content: "⇄";
+  display: block;
+  font-size: 1.3rem;
+}
+
+.arch-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Two-column detail cards */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.detail-grid h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.detail-grid h3 .ico {
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+/* Build matrix */
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.matrix th,
+.matrix td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.matrix th {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.matrix td {
+  color: var(--text-muted);
+}
+
+.matrix td:first-child {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.yes {
+  color: var(--success) !important;
+  font-weight: 600;
+}
+
+.disclaimer {
+  font-size: 0.82rem;
+}
+
+@media (max-width: 860px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .arch {
+    grid-template-columns: 1fr;
+  }
+
+  .arch-arrow::before {
+    content: "⇅";
+  }
+}
+
+/* Let wide blocks (formula, build table) scroll inside their card instead of widening the page */
+main > *,
+.section > *,
+.detail-grid > *,
+.stats > * {
+  min-width: 0;
+}
+
+.section-header {
+  flex-wrap: wrap;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
