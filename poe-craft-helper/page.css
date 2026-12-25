@@ -1,0 +1,393 @@
+/* PoE Craft Helper project page — extends /styles/main.css */
+
+.craft {
+  gap: 0;
+  padding-block: 2.75rem 4rem;
+}
+
+/* ---------- Name, links, one sentence ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.3rem 2rem;
+}
+
+.intro h1 {
+  font-size: 1.5rem;
+}
+
+.intro p {
+  margin: 0;
+}
+
+.get {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.get a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.get a:first-child {
+  font-weight: 600;
+}
+
+.get a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.what {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Demo ---------- */
+.demo {
+  --row: 2.1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-areas:
+    "item track"
+    "note .";
+  gap: 0.9rem 3rem;
+  margin-top: 2.25rem;
+}
+
+/* The item keeps the game's dark tooltip look in both themes */
+.item {
+  --frame: #75602f;
+  grid-area: item;
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 3px;
+  border: 1px solid var(--frame);
+  background: #0b0a09;
+  color: #8f8ffb;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+  font-variant-caps: small-caps;
+  font-variant-numeric: lining-nums;
+  text-align: center;
+}
+
+/* Small-cap digits are too small to read a roll by */
+.item .num {
+  font-variant-caps: normal;
+}
+
+.item p {
+  margin: 0;
+  color: inherit;
+}
+
+.item .item-name {
+  position: relative;
+  padding: 0.6rem 3rem 0.7rem;
+  border: 1px solid var(--frame);
+  background: #211a0c;
+  color: #f7ef7c;
+  font-size: clamp(1.3rem, 5.4cqi, 1.85rem);
+  line-height: 1.22;
+  letter-spacing: 0.01em;
+}
+
+/* Header ends: two outlined diamonds */
+.item-name::before,
+.item-name::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 0.45rem);
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1px solid #a68a48;
+  outline: 1px solid var(--frame);
+  outline-offset: -5px;
+  transform: rotate(45deg);
+}
+
+.item-name::before { left: 1.1rem; }
+.item-name::after { right: 1.1rem; }
+
+.item .implicit,
+.mods {
+  font-size: clamp(0.72rem, 4.4cqi, 1.5rem);
+  line-height: 1.6;
+}
+
+.item .implicit {
+  padding: 0.75rem 0 0.7rem;
+}
+
+.mods {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 14%;
+  padding: 0.8rem 0 1rem;
+  border-top: 1px solid var(--frame);
+  list-style: none;
+}
+
+.mods li {
+  margin-inline: -16.4%;
+  padding-inline: 0.25rem;
+}
+
+[data-state="stopped"] .hit,
+[data-state="blocked"] .hit {
+  background: #8f8ffb;
+  color: #0b0a09;
+  outline: 1px solid transparent; /* visible in forced colours */
+}
+
+.mods.fresh li {
+  animation: settle 0.14s ease-out;
+}
+
+@keyframes settle {
+  from { opacity: 0.15; }
+}
+
+/* One real button covers the whole item */
+#roll {
+  position: absolute;
+  inset: -1px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#roll:hover {
+  border-color: #cdb26a;
+}
+
+#roll:active {
+  border-color: #f7ef7c;
+}
+
+[data-state="stopped"] #roll,
+[data-state="blocked"] #roll {
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+#roll:focus-visible,
+#unlock:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.note {
+  grid-area: note;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ---------- Roll log ---------- */
+.track {
+  grid-area: track;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  justify-items: start;
+  font-variant-numeric: tabular-nums;
+}
+
+.target {
+  width: 100%;
+  margin: 0;
+  padding-bottom: 0.7rem;
+  border-bottom: 2px solid var(--text);
+}
+
+.target strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Eight ruled lines are always there, so nothing moves while the log fills */
+.log-box {
+  position: relative;
+  width: 100%;
+  height: calc(8 * var(--row));
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.rules {
+  position: absolute;
+  inset: 0;
+}
+
+.rules i {
+  display: block;
+  height: var(--row);
+  border-bottom: 1px solid var(--border);
+}
+
+.log {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+}
+
+.log li {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  column-gap: 1rem;
+  height: var(--row);
+  line-height: var(--row);
+}
+
+.log .stop {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.log .stop :last-child,
+.log .blocked {
+  color: var(--accent);
+}
+
+.log .blocked span {
+  grid-column: 2 / -1;
+}
+
+#unlock {
+  align-self: end;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--text);
+  border-radius: 0;
+  background: none;
+  color: var(--text);
+  font: 600 0.9rem/1.4 var(--font-sans);
+  cursor: pointer;
+}
+
+#unlock:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* Hidden parts keep their place */
+[data-state="idle"] #unlock,
+[data-state="rolling"] #unlock,
+.still #unlock,
+.still #roll,
+.still .note {
+  visibility: hidden;
+}
+
+/* No JS at all: the caption never appears, so it needs no place */
+@media (scripting: none) {
+  .still .note {
+    display: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- The real window ---------- */
+.window {
+  margin: 3.5rem 0 0;
+}
+
+.window video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+}
+
+.window video:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.risk {
+  max-width: 64ch;
+  margin: 1.5rem 0 0;
+}
+
+.disclaimer {
+  font-size: 0.78rem;
+  margin: 0 0 0.9rem;
+}
+
+/* ---------- Narrow screens: the log goes under the item ---------- */
+@media (max-width: 860px) {
+  .craft {
+    padding-block: 1.75rem 2.75rem;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+  }
+
+  .get {
+    order: 1;
+    margin-top: 0.35rem !important;
+  }
+
+  .demo {
+    --row: 1.8rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "item" "note" "track";
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  /* Unlock sits next to the target, within reach of the item */
+  .track {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    margin-top: 0.75rem;
+  }
+
+  .target {
+    padding-block: 0.6rem 1.1rem;
+    border-bottom: 0;
+    line-height: 1.4;
+  }
+
+  .log-box {
+    grid-area: 2 / 1 / auto / -1;
+    border-top: 2px solid var(--text);
+  }
+
+  #unlock {
+    grid-area: 1 / 2;
+    align-self: start;
+    margin: 0;
+  }
+
+  .window {
+    margin-top: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mods.fresh li {
+    animation: none;
+  }
+}
