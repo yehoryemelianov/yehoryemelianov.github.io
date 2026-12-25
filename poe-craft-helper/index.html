@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PoE Craft Helper — stops you clicking past a good roll</title>
+  <title>PoE Craft Helper — Path of Exile Crafting Desktop App | Yehor Yemelianov</title>
   <meta name="description" content="Blocks your next click when the mod you want lands on a Path of Exile item." />
   <link rel="canonical" href="https://yehoryemelianov.github.io/poe-craft-helper/" />
 
@@ -12,17 +12,17 @@
   <meta property="og:url" content="https://yehoryemelianov.github.io/poe-craft-helper/" />
   <meta property="og:title" content="PoE Craft Helper" />
   <meta property="og:description" content="Blocks your next click when the mod you want lands on a Path of Exile item." />
-  <meta property="og:image" content="https://yehoryemelianov.github.io/poe-craft-helper/img/og.png?v=20261225" />
+  <meta property="og:image" content="https://yehoryemelianov.github.io/poe-craft-helper/img/og.png?v=202612252" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="PoE Craft Helper window with a Coral Ring and a target of T2 life or better" />
+  <meta property="og:image:alt" content="PoE Craft Helper next to the game: the wanted mod landed and the program shows STOP" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://yehoryemelianov.github.io/poe-craft-helper/img/og.png?v=20261225" />
+  <meta name="twitter:image" content="https://yehoryemelianov.github.io/poe-craft-helper/img/og.png?v=202612252" />
   <meta name="theme-color" content="#100d15" />
 
-  <link rel="icon" type="image/png" href="/poe-craft-helper/img/icon.png?v=20261225" />
+  <link rel="icon" type="image/png" href="/poe-craft-helper/img/icon.png?v=202612252" />
   <link rel="stylesheet" href="/styles/main.css?v=202612212" />
-  <link rel="stylesheet" href="/poe-craft-helper/page.css?v=20261225" />
+  <link rel="stylesheet" href="/poe-craft-helper/page.css?v=202612252" />
   <script>
     (function () {
       const saved = localStorage.getItem("theme");
@@ -57,65 +57,104 @@
     </div>
   </header>
 
-  <main id="main-content" class="container craft">
-    <div class="intro">
+  <main id="main-content" class="container p-main">
+
+    <!-- Hero -->
+    <section class="p-hero">
+      <img class="app-icon" src="/poe-craft-helper/img/icon.png?v=202612252" alt="" width="84" height="84" />
       <h1>PoE Craft Helper</h1>
-      <p class="get">
-        <a href="https://github.com/yehoryemelianov/poe-craft-helper/releases/latest/download/PoECraftHelper.exe">Download for Windows</a>
-        <a href="https://github.com/yehoryemelianov/poe-craft-helper" target="_blank" rel="noopener noreferrer">Source</a>
+      <p class="p-tagline">Never click past a good roll again.</p>
+      <p class="p-lead">
+        Pick the mods you want and craft as usual. When one lands, your
+        <strong>next click is blocked</strong>.
       </p>
-      <p class="what">Blocks your next click when the mod you want lands on a Path of Exile item.</p>
-    </div>
 
-    <!-- Without JS this stays as a still picture of a stopped roll; demo.js drops .still and starts from idle -->
-    <section id="demo" class="demo still" data-state="stopped" aria-label="Demo">
-      <div class="item">
-        <p class="item-name">Doom Loop<br />Coral Ring</p>
-        <p class="implicit"><span class="num">+25</span> to maximum Life</p>
-        <ul id="mods" class="mods" role="list">
-          <li class="hit"><span class="num">+91</span> to maximum Life</li>
-          <li><span class="num">+57</span> to maximum Mana</li>
-          <li><span class="num">+38%</span> to Fire Resistance</li>
-          <li><span class="num">+29</span> to Strength</li>
-        </ul>
-        <button id="roll" type="button" aria-label="Roll the ring"></button>
-      </div>
-
-      <div class="track">
-        <p class="target">Watching for <strong>Life T2 or better</strong></p>
-        <div class="log-box">
-          <div class="rules" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <ol id="log" class="log" role="list">
-            <li><span class="n">1</span><span>no Life</span></li>
-            <li><span class="n">2</span><span>Life T6</span></li>
-            <li><span class="n">3</span><span>Life T4</span></li>
-            <li class="stop"><span class="n">4</span><span>Life T2</span><span>stop</span></li>
-            <li class="blocked"><span>click blocked</span></li>
-          </ol>
-        </div>
-        <button id="unlock" type="button">Unlock (F9)</button>
-      </div>
-
-      <p class="note">Click the ring. This is a demo: the odds are far kinder than in the game.</p>
-      <p id="status" class="sr-only" role="status"></p>
+      <a href="https://github.com/yehoryemelianov/poe-craft-helper/releases/latest/download/PoECraftHelper.exe" class="btn btn-primary btn-lg">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V1.75A.75.75 0 0 1 8 1ZM2.75 12.5a.75.75 0 0 0 0 1.5h10.5a.75.75 0 0 0 0-1.5H2.75Z"/></svg>
+        Download for Windows
+      </a>
+      <p class="p-meta">v1.1.0 · Windows 10/11 · 23.2 MB · Free &amp; open source</p>
+      <p class="p-links">
+        <a href="https://github.com/yehoryemelianov/poe-craft-helper" target="_blank" rel="noopener noreferrer">Source code</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/yehoryemelianov/poe-craft-helper/releases" target="_blank" rel="noopener noreferrer">Release notes</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/yehoryemelianov/poe-craft-helper#usage" target="_blank" rel="noopener noreferrer">How to use</a>
+      </p>
     </section>
-    <script src="/poe-craft-helper/demo.js?v=20261225"></script>
 
-    <figure class="window">
-      <video id="clip" src="/poe-craft-helper/img/crafting.mp4?v=20261225" poster="/poe-craft-helper/img/crafting.jpg?v=20261225" width="1024" height="682" muted loop playsinline controls preload="none" aria-label="Recording from the game: a ring is rolled 12 times until 65 mana lands, then the program shows STOP"></video>
-    </figure>
-    <script src="/poe-craft-helper/clip.js?v=20261225"></script>
+    <!-- Gallery: swipe or use the arrows, click a slide to open the zoom viewer -->
+    <section id="gallery" class="gallery" aria-label="Screenshots">
+      <div class="g-frame">
+        <div class="g-track">
+        <button type="button" class="g-slide" data-caption="Recorded in the game: 12 rolls, then STOP" aria-label="Enlarge: recording from the game, a ring is rolled 12 times until 65 mana lands, then the program shows STOP">
+          <video src="/poe-craft-helper/img/crafting.mp4?v=202612252" poster="/poe-craft-helper/img/crafting.jpg?v=202612252" width="1024" height="682" muted loop playsinline preload="none"></video>
+        </button>
+        <button type="button" class="g-slide" data-caption="Item crafting: pick a mod and the worst tier you accept" aria-label="Enlarge screenshot">
+          <img src="/poe-craft-helper/img/item.png?v=202612252" width="1260" height="900" alt="Item crafting screen: a Coral Ring with a target of T2 life or better" loading="lazy" />
+        </button>
+        <button type="button" class="g-slide" data-caption="Map crafting: ban mods and set minimums" aria-label="Enlarge screenshot">
+          <img src="/poe-craft-helper/img/maps.png?v=202612252" width="1260" height="900" alt="Map crafting screen: four banned mods and minimums for quantity, rarity and pack size" loading="lazy" />
+        </button>
+        <button type="button" class="g-slide" data-caption="Two modes" aria-label="Enlarge screenshot">
+          <img src="/poe-craft-helper/img/modes.png?v=202612252" width="1260" height="900" alt="Start screen with two buttons: item crafting and map crafting" loading="lazy" />
+        </button>
+        <button type="button" class="g-slide" data-caption="Pick your own icons" aria-label="Enlarge screenshot">
+          <img src="/poe-craft-helper/img/settings.png?v=202612252" width="1260" height="900" alt="Settings screen with a grid of icons for the start screen" loading="lazy" />
+        </button>
+        </div>
+        <button type="button" class="g-arrow g-prev" aria-label="Previous screenshot"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg></button>
+        <button type="button" class="g-arrow g-next" aria-label="Next screenshot"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg></button>
+      </div>
+      <p class="g-caption"></p>
+      <div class="g-thumbs"></div>
+    </section>
 
-    <p class="risk">
-      You do the clicking; the program copies the item text and checks it. GGG has not approved it, so there is
-      some risk. Map mode is not confirmed on real maps yet.
+    <!-- Short points -->
+    <section class="p-points" aria-label="Highlights">
+      <div class="p-point">
+        <span class="p-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 2h8.2L22 7.9v8.2L16.100 22H7.9L2 16.100V7.9z"/><path d="M8 12h8"/></svg></span>
+        <h2>Stops on a hit</h2>
+        <p>It beeps and blocks your next click until you press F9.</p>
+      </div>
+      <div class="p-point">
+        <span class="p-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+        <h2>Exact tiers</h2>
+        <p>Say “life T2 or better”. Add several targets and ask for any or all.</p>
+      </div>
+      <div class="p-point">
+        <span class="p-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.700 3.600 3 8 3s8-1.300 8-3V5M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/></svg></span>
+        <h2>7,714 mods</h2>
+        <p>Game data 3.30, sorted by base, item level and influence.</p>
+      </div>
+      <div class="p-point">
+        <span class="p-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg></span>
+        <h2>Map mode</h2>
+        <p>Ban mods you can’t run and set minimums. Not confirmed on real maps yet.</p>
+      </div>
+      <div class="p-point">
+        <span class="p-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 1 6 6v6a6 6 0 0 1-12 0V9a6 6 0 0 1 6-6ZM12 7v4"/></svg></span>
+        <h2>You do the clicking</h2>
+        <p>It never clicks for you and never touches the game’s memory or files.</p>
+      </div>
+      <div class="p-point">
+        <span class="p-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>
+        <h2>11 languages</h2>
+        <p>For the program itself. The game client has to be in English.</p>
+      </div>
+    </section>
+
+    <p class="p-author">
+      Made by Yehor Yemelianov in Python · open to internship / junior roles ·
+      <a href="/">View my CV →</a>
     </p>
   </main>
 
   <footer class="site-footer">
     <div class="container">
       <p class="disclaimer">
-        v1.1.0, Windows 10/11, unsigned exe, SmartScreen may ask to confirm. Not affiliated with Grinding Gear Games.
+        Community tool, not affiliated with Grinding Gear Games. GGG has not approved it, so using it carries some risk.
+        The Windows build is not code-signed, so SmartScreen may ask you to confirm on first launch.
       </p>
       <div class="footer-inner">
         <p>&copy; <span id="year">2026</span> Yehor Yemelianov · Poznań, Poland</p>
@@ -126,6 +165,21 @@
     </div>
   </footer>
 
+  <!-- Zoom viewer: modal, page behind is dimmed and not clickable -->
+  <dialog id="zoom" class="zoom" aria-label="Screenshot viewer">
+    <div class="zoom-stage"></div>
+    <button type="button" class="g-arrow g-prev" aria-label="Previous screenshot"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg></button>
+    <button type="button" class="g-arrow g-next" aria-label="Next screenshot"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg></button>
+    <div class="zoom-bar">
+      <span class="zoom-count"></span>
+      <span class="zoom-tip">Click the image to zoom · ← → to browse · Esc to close</span>
+    </div>
+    <button type="button" class="zoom-close" aria-label="Close">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+    </button>
+  </dialog>
+
   <script src="/scripts/main.js?v=20261221" defer></script>
+  <script src="/poe-craft-helper/gallery.js?v=202612252" defer></script>
 </body>
 </html>
