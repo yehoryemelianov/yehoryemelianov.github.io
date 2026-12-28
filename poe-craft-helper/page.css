@@ -43,6 +43,20 @@
   color: var(--text-muted);
 }
 
+.p-warning {
+  margin: 1.4rem 0 0;
+  max-width: 52ch;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid #d08a1d;
+  border-radius: var(--radius);
+  background: rgba(208, 138, 29, 0.12);
+  font-size: 0.95rem;
+}
+
+.p-warning a {
+  text-decoration: underline;
+}
+
 .btn-lg {
   margin-top: 1.6rem;
   padding: 0.85rem 1.6rem;

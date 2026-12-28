@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="/poe-craft-helper/img/icon.png?v=202612252" />
   <link rel="stylesheet" href="/styles/main.css?v=202612212" />
-  <link rel="stylesheet" href="/poe-craft-helper/page.css?v=202612252" />
+  <link rel="stylesheet" href="/poe-craft-helper/page.css?v=202612281" />
   <script>
     (function () {
       const saved = localStorage.getItem("theme");
@@ -63,23 +63,27 @@
     <section class="p-hero">
       <img class="app-icon" src="/poe-craft-helper/img/icon.png?v=202612252" alt="" width="84" height="84" />
       <h1>PoE Craft Helper</h1>
-      <p class="p-tagline">Never click past a good roll again.</p>
+      <p class="p-tagline">A Python project about Path of Exile crafting.</p>
       <p class="p-lead">
-        Pick the mods you want and craft as usual. When one lands, your
+        Pick the mods you want. When one lands, your
         <strong>next click is blocked</strong>.
       </p>
 
-      <a href="https://github.com/yehoryemelianov/poe-craft-helper/releases/latest/download/PoECraftHelper.exe" class="btn btn-primary btn-lg">
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V1.75A.75.75 0 0 1 8 1ZM2.75 12.5a.75.75 0 0 0 0 1.5h10.5a.75.75 0 0 0 0-1.5H2.75Z"/></svg>
-        Download for Windows
+      <p class="p-warning" role="note">
+        <strong>Please don’t use it: you can get banned.</strong>
+        It breaks <a href="https://www.pathofexile.com/developer/docs" target="_blank" rel="noopener noreferrer">GGG’s rules for tools</a>.
+        I found out after building it, so it’s here just for my portfolio.
+      </p>
+
+      <a href="https://github.com/yehoryemelianov/poe-craft-helper" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4 1 8l4 4M11 4l4 4-4 4"/></svg>
+        View source code
       </a>
-      <p class="p-meta">v1.1.1 · Windows 10/11 · 23.2 MB · Free &amp; open source</p>
+      <p class="p-meta">v1.1.1 · Python · Windows · Open source</p>
       <p class="p-links">
-        <a href="https://github.com/yehoryemelianov/poe-craft-helper" target="_blank" rel="noopener noreferrer">Source code</a>
+        <a href="https://github.com/yehoryemelianov/poe-craft-helper#how-a-mod-is-matched" target="_blank" rel="noopener noreferrer">How it works</a>
         <span aria-hidden="true">·</span>
         <a href="https://github.com/yehoryemelianov/poe-craft-helper/releases" target="_blank" rel="noopener noreferrer">Release notes</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://github.com/yehoryemelianov/poe-craft-helper#usage" target="_blank" rel="noopener noreferrer">How to use</a>
       </p>
     </section>
 
@@ -115,12 +119,12 @@
       <div class="p-point">
         <span class="p-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 2h8.2L22 7.9v8.2L16.100 22H7.9L2 16.100V7.9z"/><path d="M8 12h8"/></svg></span>
         <h2>Stops on a hit</h2>
-        <p>It beeps and blocks your next click until you press F9.</p>
+        <p>It beeps and blocks your next click until F9.</p>
       </div>
       <div class="p-point">
         <span class="p-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
         <h2>Exact tiers</h2>
-        <p>Say “life T2 or better”. Add several targets and ask for any or all.</p>
+        <p>Say “life T2 or better”. Combine several targets.</p>
       </div>
       <div class="p-point">
         <span class="p-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.700 3.600 3 8 3s8-1.300 8-3V5M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/></svg></span>
@@ -153,8 +157,7 @@
   <footer class="site-footer">
     <div class="container">
       <p class="disclaimer">
-        Community tool, not affiliated with Grinding Gear Games. GGG has not approved it, so using it carries some risk.
-        The Windows build is not code-signed, so SmartScreen may ask you to confirm on first launch.
+        Community tool, not affiliated with Grinding Gear Games. GGG has not approved it, and it breaks their rules for third-party tools.
       </p>
       <div class="footer-inner">
         <p>&copy; <span id="year">2026</span> Yehor Yemelianov · Poznań, Poland</p>
