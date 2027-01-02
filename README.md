@@ -15,4 +15,4 @@ A one-page CV site built with plain HTML, CSS and vanilla JavaScript (no depende
 - Light / dark theme (follows the system setting, remembers your choice).
 - **Save PDF** button prints the page as a clean CV: interactive parts are hidden, the phone number and full contact line appear, and a GDPR/RODO consent clause is added at the bottom.
 - Respects the "reduce motion" system setting.
-- Hosting files: `404.html`, `robots.txt`, `sitemap.xml`, `.htaccess` (Apache/cPanel) and `_headers` (Cloudflare Pages / Netlify).
+- Hosting files: `404.html`, `robots.txt` and `sitemap.xml`.
